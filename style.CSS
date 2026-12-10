@@ -93,6 +93,68 @@ body {
   background-position: 75% center;
 }
 
+/* Slide 4: Drone di pelabuhan (geser ke kanan agar sayap tidak menabrak judul) */
+.hero-bg.slide-4 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 26%,
+      rgba(11, 11, 11, 0.72) 44%,
+      rgba(11, 11, 11, 0.14) 68%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 20%
+    ),
+    url("Cover4.png");
+  background-size: cover;
+  background-position: 82% center;
+  filter: brightness(1.08) contrast(1.05);
+}
+
+/* Slide 5: Kamera di aspal (lebih terang & digeser ke kanan) */
+.hero-bg.slide-5 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 25%,
+      rgba(11, 11, 11, 0.65) 42%,
+      rgba(11, 11, 11, 0.08) 65%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 18%
+    ),
+    url("Cover5.png");
+  background-size: cover;
+  background-position: 86% 62%;
+  filter: brightness(1.18) contrast(1.08);
+}
+
+/* Slide 6: Investigasi malam & merpati putih */
+.hero-bg.slide-6 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 26%,
+      rgba(11, 11, 11, 0.74) 44%,
+      rgba(11, 11, 11, 0.12) 68%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 20%
+    ),
+    url("Cover6.png");
+  background-size: cover;
+  background-position: 72% center;
+}
+
 /* Pastikan elemen foreground berada di atas lapisan background */
 .navbar,
 .hero-content,
@@ -262,6 +324,7 @@ body {
 .archive-link {
   color: #8f8f8f;
   font-size: 0.82rem;
+  line-height: 1;
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.25s ease, border-color 0.25s ease;
@@ -282,6 +345,7 @@ body {
 .slide-counter {
   font-family: "Oswald", sans-serif;
   font-size: 0.85rem;
+  line-height: 1;
   letter-spacing: 1.5px;
   color: #cfcfcf;
 }
@@ -392,5 +456,31 @@ body {
       url("Cover3.png");
     background-size: cover;
     background-position: center bottom;
+  }
+
+  .hero-bg.slide-4 {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.72),
+        rgba(11, 11, 11, 0.94)
+      ),
+      url("Cover4.png");
+    background-size: cover;
+    background-position: center bottom;
+    filter: brightness(1.08) contrast(1.05);
+  }
+
+  .hero-bg.slide-5 {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.72),
+        rgba(11, 11, 11, 0.94)
+      ),
+      url("Cover5.png");
+    background-size: cover;
+    background-position: center bottom;
+    filter: brightness(1.18) contrast(1.08);
   }
 }

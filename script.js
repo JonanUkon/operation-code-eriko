@@ -5,14 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const slideCounter = document.getElementById("slide-counter");
   const dots = Array.from(document.querySelectorAll(".slide-dot"));
 
-  const slides = ["slide-1", "slide-2", "slide-3"];
+  const slides = ["slide-1", "slide-2", "slide-3", "slide-4", "slide-5", "slide-6"];
   let currentIndex = 0;
   let remainingTime = SLIDE_DURATION;
   let lastTick = Date.now();
   let isPaused = false;
 
-  // Preload ketiga gambar agar pergantian mulus
-  ["Cover.png", "Cover2.png", "Cover3.png"].forEach((src) => {
+  // Preload keenam gambar agar pergantian mulus
+  ["Cover.png", "Cover2.png", "Cover3.png", "Cover4.png", "Cover5.png", "Cover6.png"].forEach((src) => {
     const img = new Image();
     img.src = src;
   });
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentIndex = ((index % slides.length) + slides.length) % slides.length;
 
     if (heroBg) {
-      heroBg.classList.remove("slide-1", "slide-2", "slide-3");
+      heroBg.classList.remove("slide-1", "slide-2", "slide-3", "slide-4", "slide-5", "slide-6");
       heroBg.classList.add(slides[currentIndex]);
     }
 

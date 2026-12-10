@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Code: Eriko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="home">
+  <header class="hero-container" id="hero-container">
+    <!-- Lapisan background otomatis berganti tiap 5 detik -->
+    <div class="hero-bg slide-1" id="hero-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="#home" class="logo">ACTION NOVEL</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li>
+          <a
+            href="https://www.wattpad.com/story/414685543-operation-code-eriko"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Cuplikan</a>
+        </li>
+        <li>
+          <a
+            href="https://mhmmdzkr722.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Blog</a>
+        </li>
+        <li>
+          <a
+            href="https://youtu.be/UTwbfD_at2g?si=iukrZ6ntmZaOzntx"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Video Teaser</a>
+        </li>
+      </ul>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Buka atau tutup menu navigasi">
+        <i class="ri-menu-line"></i>
+      </button>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="hero-content" id="synopsis">
+      <div class="text-box">
+        <h1 class="main-title">
+          <span class="sub-title">OPERATION CODE</span>
+          <span class="title-main">ERIKO</span>
+        </h1>
+        <p class="description">
+          Jika tidak bisa membuat musuhmu terbunuh, setidaknya buat mereka menderita selamanya.
+        </p>
+
+        <div class="cta-group">
+          <button type="button" class="cta-btn" id="read-now-btn">
+            BELI SEKARANG <i class="ri-arrow-right-line"></i>
+          </button>
+          <a
+            href="https://www.wattpad.com/story/414685543-operation-code-eriko"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn cta-secondary"
+          >
+            BACA GRATIS
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Baris Bawah: Arsip Versi Lama & Kontrol Slide -->
+    <div class="hero-footer">
+      <a
+        href="https://mhmmdzkr722.blogspot.com/search/label/FIX"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="archive-link"
+      >
+        Versi Lama
+      </a>
+
+      <div class="slide-controls" aria-label="Kontrol slide latar belakang">
+        <span class="slide-counter" id="slide-counter">01 / 03</span>
+        <div class="slide-dots" id="slide-dots">
+          <button type="button" class="slide-dot active" data-index="0" aria-label="Slide 1">
+            <span class="dot-fill"></span>
+          </button>
+          <button type="button" class="slide-dot" data-index="1" aria-label="Slide 2">
+            <span class="dot-fill"></span>
+          </button>
+          <button type="button" class="slide-dot" data-index="2" aria-label="Slide 3">
+            <span class="dot-fill"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <script src="script.js"></script>
+</body>
+</html>

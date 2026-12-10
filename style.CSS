@@ -1,0 +1,396 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Container Utama */
+.hero-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #0b0b0b;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8%;
+  overflow: hidden;
+}
+
+/* Lapisan Gambar Background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  transition: background-position 0.7s ease, filter 0.5s ease;
+}
+
+/* Slide 1: Cover.png (Pasukan di perahu) */
+.hero-bg.slide-1 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 28%,
+      rgba(11, 11, 11, 0.76) 46%,
+      rgba(11, 11, 11, 0.14) 72%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 22%
+    ),
+    url("Cover.png");
+  background-size: cover;
+  background-position: 78% center;
+  filter: brightness(1.06) contrast(1.05);
+}
+
+/* Slide 2: Cover2.png (Serangan ke mansion) */
+.hero-bg.slide-2 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 32%,
+      rgba(11, 11, 11, 0.78) 50%,
+      rgba(11, 11, 11, 0.2) 75%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 22%
+    ),
+    url("Cover2.png");
+  background-size: cover;
+  background-position: right center;
+}
+
+/* Slide 3: Cover3.png (Peta taktis EXECUTE) */
+.hero-bg.slide-3 {
+  background-image:
+    linear-gradient(
+      to right,
+      #0b0b0b 30%,
+      rgba(11, 11, 11, 0.76) 48%,
+      rgba(11, 11, 11, 0.2) 74%,
+      rgba(11, 11, 11, 0.05) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0b0b0b 0%,
+      transparent 22%
+    ),
+    url("Cover3.png");
+  background-size: cover;
+  background-position: 75% center;
+}
+
+/* Pastikan elemen foreground berada di atas lapisan background */
+.navbar,
+.hero-content,
+.hero-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  padding: 2rem 0;
+}
+
+.logo {
+  font-family: "Oswald", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background-color: #e62429;
+  padding: 0.15rem 0.65rem;
+  text-decoration: none;
+  line-height: 1.1;
+  display: inline-block;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #e62429;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+}
+
+/* Hero Content */
+.hero-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-bottom: 1.5rem;
+}
+
+.text-box {
+  max-width: 550px;
+}
+
+.main-title {
+  font-family: "Oswald", sans-serif;
+  line-height: 1.02;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-transform: uppercase;
+}
+
+.sub-title {
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #e5e5e5;
+}
+
+.title-main {
+  font-size: clamp(3.8rem, 6.8vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 0.98;
+  color: #ffffff;
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #d6d6d6;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+  max-width: 470px;
+}
+
+/* Tombol CTA Ganda */
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: #e62429;
+  color: #ffffff;
+  border: 1px solid #e62429;
+  padding: 0.9rem 1.8rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.cta-btn i {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #c81d22;
+  border-color: #c81d22;
+}
+
+.cta-btn:hover i {
+  transform: translateX(5px);
+}
+
+.cta-secondary {
+  background-color: rgba(11, 11, 11, 0.55);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #f0f0f0;
+}
+
+.cta-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Footer Bawah Hero & Kontrol Slide */
+.hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0 2rem;
+  gap: 1rem;
+}
+
+.archive-link {
+  color: #8f8f8f;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.archive-link:hover {
+  color: #d6d6d6;
+  border-bottom-color: #d6d6d6;
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.slide-counter {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  color: #cfcfcf;
+}
+
+.slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.slide-dot {
+  position: relative;
+  width: 34px;
+  height: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.slide-dot .dot-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background-color: #e62429;
+  transition: width 0.2s linear;
+}
+
+.slide-dot.active .dot-fill {
+  animation: slideProgress 5000ms linear forwards;
+}
+
+.hero-container.paused .slide-dot.active .dot-fill {
+  animation-play-state: paused;
+}
+
+@keyframes slideProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Responsif untuk Tablet & Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: #141414;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+    gap: 1.2rem;
+    display: none;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-bg.slide-1 {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.72),
+        rgba(11, 11, 11, 0.94)
+      ),
+      url("Cover.png");
+    background-size: cover;
+    background-position: center bottom;
+    filter: brightness(1.06) contrast(1.05);
+  }
+
+  .hero-bg.slide-2 {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.72),
+        rgba(11, 11, 11, 0.94)
+      ),
+      url("Cover2.png");
+    background-size: cover;
+    background-position: center bottom;
+  }
+
+  .hero-bg.slide-3 {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.72),
+        rgba(11, 11, 11, 0.94)
+      ),
+      url("Cover3.png");
+    background-size: cover;
+    background-position: center bottom;
+  }
+}

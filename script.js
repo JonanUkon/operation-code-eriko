@@ -1,21 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
   const SLIDE_DURATION = 5000;
+  const TYPING_SPEED = 28; // kecepatan ketik (ms per karakter)
   const heroContainer = document.getElementById("hero-container");
   const heroBg = document.getElementById("hero-bg");
   const slideCounter = document.getElementById("slide-counter");
+  const quoteEl = document.getElementById("hero-quote");
   const dots = Array.from(document.querySelectorAll(".slide-dot"));
 
   const slides = ["slide-1", "slide-2", "slide-3", "slide-4", "slide-5", "slide-6"];
+  const quotes = [
+    "Prajurit yang baik adalah pion yang rela berkorban demi tuannya.",
+    "Jika tidak bisa membuat musuhmu terbunuh, setidaknya buat mereka menderita selamanya.",
+    "Satu langkah salah di titik ini, seluruh operasi dinyatakan gagal.",
+    "Muatan sudah mengudara—dan target belum tahu apa yang sedang mendekat.",
+    "Kau tidak berguna jika mati terlalu cepat.",
+    "TKP sudah steril, tapi petunjuk sebenarnya baru saja terbang pergi."
+  ];
+
   let currentIndex = 0;
   let remainingTime = SLIDE_DURATION;
   let lastTick = Date.now();
   let isPaused = false;
+  let typingInterval = null;
 
   // Preload keenam gambar agar pergantian mulus
-  ["Cover.png", "Cover2.png", "Cover3.png", "Cover4.png", "Cover5.png", "Cover6.png"].forEach((src) => {
+  ["Cover.png", "Cover2.png", "Cover3.png", "Cover4.png", "Cover5.png", "COVER6.png"].forEach((src) => {
     const img = new Image();
     img.src = src;
   });
+
+  function typeQuote(text) {
+    if (!quoteEl || !text) return;
+    if (typingInterval) {
+      clearInterval(typingInterval);
+    }
+
+    quoteEl.textContent = "";
+    let charIndex = 0;
+
+    typingInterval = setInterval(() => {
+      if (isPaused) return; // ikut berhenti sementara saat user hover di area teks
+
+      quoteEl.textContent += text.charAt(charIndex);
+      charIndex++;
+
+      if (charIndex >= text.length) {
+        clearInterval(typingInterval);
+        typingInterval = null;
+      }
+    }, TYPING_SPEED);
+  }
 
   function restartDotAnimation(index) {
     dots.forEach((dot, idx) => {
@@ -44,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       slideCounter.textContent = `0${currentIndex + 1} / 0${slides.length}`;
     }
 
+    typeQuote(quotes[currentIndex]);
     restartDotAnimation(currentIndex);
 
     if (resetTimer) {
@@ -95,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   goToSlide(0, true);
 
-  // 2. Toggle Menu Mobile
+  // Toggle Menu Mobile
   const menuBtn = document.getElementById("menu-btn");
   const navLinks = document.getElementById("nav-links");
 
@@ -120,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Aksi tombol BELI SEKARANG
+  // Aksi tombol BELI SEKARANG
   const readNowBtn = document.getElementById("read-now-btn");
   if (readNowBtn) {
     readNowBtn.addEventListener("click", () => {

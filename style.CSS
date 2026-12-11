@@ -32,7 +32,7 @@ body {
   transition: background-position 0.7s ease, filter 0.5s ease;
 }
 
-/* Slide 1: Cover.png (Pasukan di perahu) */
+/* Slide 1: Pasukan di perahu */
 .hero-bg.slide-1 {
   background-image:
     linear-gradient(
@@ -53,7 +53,7 @@ body {
   filter: brightness(1.06) contrast(1.05);
 }
 
-/* Slide 2: Cover2.png (Serangan ke mansion) */
+/* Slide 2: Serangan ke mansion */
 .hero-bg.slide-2 {
   background-image:
     linear-gradient(
@@ -73,7 +73,7 @@ body {
   background-position: right center;
 }
 
-/* Slide 3: Cover3.png (Peta taktis EXECUTE) */
+/* Slide 3: Peta taktis EXECUTE */
 .hero-bg.slide-3 {
   background-image:
     linear-gradient(
@@ -93,7 +93,7 @@ body {
   background-position: 75% center;
 }
 
-/* Slide 4: Drone di pelabuhan (geser ke kanan agar sayap tidak menabrak judul) */
+/* Slide 4: Drone di pelabuhan */
 .hero-bg.slide-4 {
   background-image:
     linear-gradient(
@@ -114,7 +114,7 @@ body {
   filter: brightness(1.08) contrast(1.05);
 }
 
-/* Slide 5: Kamera di aspal (lebih terang & digeser ke kanan) */
+/* Slide 5: Kamera di aspal */
 .hero-bg.slide-5 {
   background-image:
     linear-gradient(
@@ -150,7 +150,7 @@ body {
       #0b0b0b 0%,
       transparent 20%
     ),
-    url("Cover6.png");
+    url("COVER6.png");
   background-size: cover;
   background-position: 72% center;
 }
@@ -253,10 +253,34 @@ body {
 .description {
   font-size: 1.05rem;
   line-height: 1.65;
+  min-height: 3.3em;
   color: #d6d6d6;
   margin-bottom: 1.8rem;
   font-weight: 400;
   max-width: 470px;
+}
+
+/* Kursor berkedip untuk efek typing */
+.description::after {
+  content: "|";
+  display: inline-block;
+  margin-left: 3px;
+  color: #e62429;
+  font-weight: 600;
+  animation: cursorBlink 0.75s step-end infinite;
+}
+
+.hero-container.paused .description::after {
+  animation-play-state: paused;
+}
+
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Tombol CTA Ganda */
@@ -373,114 +397,4 @@ body {
   width: 0%;
   height: 100%;
   background-color: #e62429;
-  transition: width 0.2s linear;
-}
-
-.slide-dot.active .dot-fill {
-  animation: slideProgress 5000ms linear forwards;
-}
-
-.hero-container.paused .slide-dot.active .dot-fill {
-  animation-play-state: paused;
-}
-
-@keyframes slideProgress {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-/* Responsif untuk Tablet & Mobile */
-@media (max-width: 768px) {
-  .navbar {
-    justify-content: space-between;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 80px;
-    left: 0;
-    width: 100%;
-    background-color: #141414;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.5rem 0;
-    gap: 1.2rem;
-    display: none;
-    border-bottom: 1px solid #2a2a2a;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .hero-bg.slide-1 {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(11, 11, 11, 0.72),
-        rgba(11, 11, 11, 0.94)
-      ),
-      url("Cover.png");
-    background-size: cover;
-    background-position: center bottom;
-    filter: brightness(1.06) contrast(1.05);
-  }
-
-  .hero-bg.slide-2 {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(11, 11, 11, 0.72),
-        rgba(11, 11, 11, 0.94)
-      ),
-      url("Cover2.png");
-    background-size: cover;
-    background-position: center bottom;
-  }
-
-  .hero-bg.slide-3 {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(11, 11, 11, 0.72),
-        rgba(11, 11, 11, 0.94)
-      ),
-      url("Cover3.png");
-    background-size: cover;
-    background-position: center bottom;
-  }
-
-  .hero-bg.slide-4 {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(11, 11, 11, 0.72),
-        rgba(11, 11, 11, 0.94)
-      ),
-      url("Cover4.png");
-    background-size: cover;
-    background-position: center bottom;
-    filter: brightness(1.08) contrast(1.05);
-  }
-
-  .hero-bg.slide-5 {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(11, 11, 11, 0.72),
-        rgba(11, 11, 11, 0.94)
-      ),
-      url("Cover5.png");
-    background-size: cover;
-    background-position: center bottom;
-    filter: brightness(1.18) contrast(1.08);
-  }
-}
+  transition: width 0.}
